@@ -81,7 +81,7 @@
 <div class="box" style="background:#EFE5D2;padding:30px">
 <div style="display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline;justify-content:space-between;margin-bottom:20px">
 <h2>Tvoj darček, Alžbetka</h2>
-<button type="button" class="chip" id="znova">Prehrať znova správu od Ježiška</button>
+<span class="chips"><button type="button" class="chip" id="znova">Prehrať znova správu od Ježiška</button><button type="button" class="chip" id="prehliadkaZnova">Ukázať prehliadku</button></span>
 </div>
 <ul class="steps" style="margin-bottom:28px">
 <li><b>Kurz zlatníctva</b><span class="muted">Naučíš sa pracovať so zlatom.</span></li>
@@ -98,7 +98,7 @@
 <li><span class="num">štyri</span><b>Pošli odkaz ľuďom</b>Kamarátkam, rodine a na Instagram.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px">
-<a class="btn red" href="dielna.html">Otvoriť moju Dielňu</a>
+<a class="btn red" href="dielna.html" id="dielnaBtn">Otvoriť moju Dielňu</a>
 <span class="muted" style="font-size:15px">Heslo ti povie Ježiško.</span>
 </div>
 </div>
@@ -201,7 +201,82 @@
   });
   audio.addEventListener('ended', function () { setPlaying(false); });
   function openDlg() { dlg.hidden = false; }
-  function closeDlg() { dlg.hidden = true; audio.pause(); setPlaying(false); try { localStorage.setItem('bp_sprava_videna', '1'); } catch (e) {} }
+  function closeDlg() {
+    dlg.hidden = true; audio.pause(); setPlaying(false);
+    var tourSeen = false;
+    try { localStorage.setItem('bp_sprava_videna', '1'); tourSeen = localStorage.getItem('bp_prehliadka') === '1'; } catch (e) {}
+    if (gift && !tourSeen) setTimeout(startTour, 350);
+  }
+
+  // --- prehliadka: krok po kroku pri prvej návšteve ---
+  var STEPS = [
+    { el: '#darcek .steps', t: 'Toto je tvoj darček', p: 'Kurz, zlato, kniha a k tomu celý tento obchod. Všetko je tvoje.' },
+    { el: '#produkty', t: 'Tvoje poklady', p: 'Tu budú tvoje šperky. Teraz sú tu len ukážky, vymeníš ich za svoje.' },
+    { el: '#dielnaBtn', t: 'Tvoja Dielňa', p: 'Tu pridáš poklad: odfotíš, napíšeš názov a cenu. Za minútu je v obchode. Heslo ti povie Ježiško.' },
+    { el: '.cart-link', t: 'Košík a objednávky', p: 'Ľudia si sem dajú, čo sa im páči. Keď objednajú, uvidíš to v Dielni.' },
+    { el: '#pribeh', t: 'Tvoj príbeh', p: 'Tu sa ľudia dozvedia, kto robí ich poklady. Napíšeš to sama v Dielni, v Nastaveniach.' },
+    { el: null, t: 'To je všetko', p: 'Pozri sa okolo, klikaj, skúšaj. Nič nepokazíš. Prehliadku si môžeš pustiť znova v časti darček.' }
+  ];
+  var tourI = 0, hole, card, block;
+  function place() {
+    var s = STEPS[tourI], el = s.el && document.querySelector(s.el);
+    var vw = innerWidth, vh = innerHeight, cw = Math.min(360, vw - 28);
+    if (!el) {
+      hole.style.cssText = 'display:none'; block.style.clipPath = 'none';
+      card.style.left = (vw - cw) / 2 + 'px'; card.style.top = Math.max(20, vh / 2 - card.offsetHeight / 2) + 'px'; return;
+    }
+    var r = el.getBoundingClientRect(), pad = 8;
+    var top = Math.max(r.top - pad, 8), bot = Math.min(r.bottom + pad, vh - 8);
+    var L = Math.max(r.left - pad, 6), W = Math.min(r.right + pad, vw - 6) - L, H = Math.max(bot - top, 0);
+    hole.style.cssText = 'top:' + top + 'px;left:' + L + 'px;width:' + W + 'px;height:' + H + 'px';
+    block.style.clipPath = "path(evenodd, 'M0 0H" + vw + "V" + vh + "H0Z M" + L + " " + top + "h" + W + "v" + H + "h" + (-W) + "Z')";
+    var ch = card.offsetHeight, y;
+    if (vh - bot > ch + 16) y = bot + 12; else if (top > ch + 16) y = top - ch - 12; else y = vh - ch - 14;
+    var x = Math.min(Math.max(r.left + r.width / 2 - cw / 2, 14), vw - cw - 14);
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+  function show() {
+    var s = STEPS[tourI], last = tourI === STEPS.length - 1;
+    card.innerHTML = '<h3>' + s.t + '</h3><p>' + s.p + '</p><div class="row"><span class="dots">' +
+      STEPS.map(function (_, i) { return '<i class="' + (i === tourI ? 'on' : '') + '"></i>'; }).join('') + '</span>' +
+      (last ? '' : '<button type="button" class="skip" data-t="koniec">Preskočiť</button>') +
+      (tourI ? '<button type="button" class="btn small ghost" data-t="spat">Späť</button>' : '') +
+      '<button type="button" class="btn small red" data-t="dalej">' + (last ? 'Poďme na to' : 'Ďalej') + '</button></div>';
+    var el = s.el && document.querySelector(s.el);
+    if (el) {
+      var r = el.getBoundingClientRect();
+      var big = r.height > innerHeight * 0.55;
+      var y = big ? r.top - 100 : r.top + r.height / 2 - innerHeight / 2;
+      scrollTo({ top: Math.max(0, scrollY + y), behavior: 'smooth' });
+    }
+    place(); setTimeout(place, 450); setTimeout(place, 900);
+    var b = card.querySelector('[data-t="dalej"]'); if (b) b.focus({ preventScroll: true });
+  }
+  function endTour() {
+    try { localStorage.setItem('bp_prehliadka', '1'); } catch (e) {}
+    [hole, card, block].forEach(function (n) { n && n.remove(); }); hole = card = block = null;
+    removeEventListener('scroll', place); removeEventListener('resize', place);
+    document.removeEventListener('keydown', tourKey);
+  }
+  function tourKey(e) { if (e.key === 'Escape') endTour(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
+  function step(d) { var n = tourI + d; if (n >= STEPS.length) return endTour(); if (n < 0) return; tourI = n; show(); }
+  function startTour() {
+    if (hole) return;
+    document.getElementById('darcek').hidden = false;
+    tourI = 0;
+    block = document.createElement('div'); block.className = 'tour-block';
+    hole = document.createElement('div'); hole.className = 'tour-hole';
+    card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
+    document.body.append(block, hole, card);
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-t]'); if (!b) return;
+      var a = b.getAttribute('data-t'); if (a === 'koniec') endTour(); else step(a === 'dalej' ? 1 : -1);
+    });
+    addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+    document.addEventListener('keydown', tourKey);
+    show();
+  }
+  var pz = document.getElementById('prehliadkaZnova'); if (pz) pz.addEventListener('click', startTour);
   dlg.querySelectorAll('[data-zavriet]').forEach(function (b) { b.addEventListener('click', closeDlg); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) closeDlg(); });
   if (gift) { document.getElementById('darcek').hidden = false; if (!seen) openDlg(); }
