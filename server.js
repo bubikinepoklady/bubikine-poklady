@@ -266,7 +266,7 @@ function serveStatic(req, res, url) {
 }
 
 // ---------- správa od Ježiška: stiahne sa pri štarte, ak chýba ----------
-const SPRAVA_URL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JoXPshLBcMJqLl4ZcEw2a2nuvi/46357ccd-945c-418c-bb1f-df2c6bf8288e.mp3';
+const SPRAVA_URL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JoXPshLBcMJqLl4ZcEw2a2nuvi/c99bac31-1843-461c-be57-a0d19f82aedb.mp3';
 const SPRAVA_SUBOR = path.join(ROOT, 'audio', 'sprava-od-jeziska.mp3');
 async function stiahniSpravu() {
   try {
