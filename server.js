@@ -266,15 +266,18 @@ function serveStatic(req, res, url) {
 }
 
 // ---------- správa od Ježiška: stiahne sa pri štarte, ak chýba ----------
-const SPRAVA_URL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JoXPshLBcMJqLl4ZcEw2a2nuvi/9cfb43e7-1ba7-402f-affc-ce055c5bc14c.mp3';
+const SPRAVA_URL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JoXPshLBcMJqLl4ZcEw2a2nuvi/31cb06c0-757a-47bf-9425-0c8746f1bbb1.mp3';
 const SPRAVA_SUBOR = path.join(ROOT, 'audio', 'sprava-od-jeziska.mp3');
 async function stiahniSpravu() {
   try {
-    if (fs.existsSync(SPRAVA_SUBOR) && fs.statSync(SPRAVA_SUBOR).size > 100000) return;
+    const znacka = SPRAVA_SUBOR + '.zdroj';
+    const rovnaka = fs.existsSync(znacka) && fs.readFileSync(znacka, 'utf8') === SPRAVA_URL;
+    if (rovnaka && fs.existsSync(SPRAVA_SUBOR) && fs.statSync(SPRAVA_SUBOR).size > 100000) return;
     const r = await fetch(SPRAVA_URL);
     if (!r.ok) throw new Error('HTTP ' + r.status);
     fs.mkdirSync(path.dirname(SPRAVA_SUBOR), { recursive: true });
     fs.writeFileSync(SPRAVA_SUBOR, Buffer.from(await r.arrayBuffer()));
+    fs.writeFileSync(znacka, SPRAVA_URL);
     console.log('Správa od Ježiška stiahnutá.');
   } catch (e) { console.error('Správu od Ježiška sa nepodarilo stiahnuť:', e.message); }
 }
