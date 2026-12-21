@@ -72,6 +72,7 @@
     var i, at;
     for (i = a.attributes.length - 1; i >= 0; i--) {
       at = a.attributes[i];
+      if (at.name === 'open' && a.localName === 'details') continue;
       if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
     }
     for (i = 0; i < b.attributes.length; i++) {

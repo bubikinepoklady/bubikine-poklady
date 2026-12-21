@@ -22,7 +22,7 @@ html{scroll-behavior:smooth} img{max-width:100%}
 <audio id="sprava" src="audio/sprava-od-jeziska.m4a" preload="none"></audio>
 <div id="app"></div>
 <template id="tpl">
-<div style="background: #F6F1E7; color: #2A1F17; font-family: 'Karla', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<div style="background: #F4EEE2; color: #2A1F17; font-family: 'Karla', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
 
 <sc-if value="{{ showMsg }}" hint-placeholder-val="{{ true }}">
 <div role="dialog" aria-modal="true" aria-labelledby="jz-title" style="position: fixed; inset: 0; z-index: 50; background: rgba(30, 22, 16, 0.7); display: flex; align-items: flex-start; justify-content: center; padding: 96px 16px 40px; overflow-y: auto">
@@ -55,7 +55,7 @@ html{scroll-behavior:smooth} img{max-width:100%}
 </div>
 </sc-if>
 
-<p style="margin: 0; padding: 8px 20px; text-align: center; font-size: 14px; color: #F1E8D6; background: #2A1F17">Každý šperk je ručne robený a jediný · ku každému rodný list s pôvodom</p>
+<p style="margin: 0; padding: 8px 20px; text-align: center; font-size: 14px; color: #F1E8D6; background: #2A1F17">Ku každému šperku rodný list a meradlo prsteňov zadarmo · posielam do 3 pracovných dní</p>
 
 <header style="position: sticky; top: 0; z-index: 10; background: #F6F1E7; border-bottom: 1px solid #DED2BB">
 <div style="max-width: 1280px; margin: 0 auto; padding: 12px 28px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center">
@@ -69,7 +69,7 @@ html{scroll-behavior:smooth} img{max-width:100%}
 <path d="M36 154h12l-6 10z M272 154h12l-6 10z" fill="currentColor"/>
 <g fill="currentColor"><circle cx="160" cy="160" r="12"/><circle cx="186.7" cy="159.8" r="4.82"/><circle cx="178.8" cy="179.0" r="4.96"/><circle cx="160.0" cy="187.5" r="6.00"/><circle cx="141.3" cy="178.9" r="6.15"/><circle cx="132.8" cy="160.0" r="4.90"/><circle cx="140.6" cy="140.9" r="5.40"/><circle cx="159.8" cy="132.5" r="5.72"/><circle cx="178.9" cy="141.4" r="6.05"/><circle cx="206.5" cy="159.6" r="3.11"/><circle cx="203.3" cy="175.6" r="3.52"/><circle cx="195.0" cy="189.1" r="3.18"/><circle cx="182.9" cy="199.2" r="2.86"/><circle cx="168.3" cy="204.8" r="2.99"/><circle cx="152.1" cy="205.7" r="2.97"/><circle cx="137.2" cy="199.4" r="3.02"/><circle cx="125.3" cy="189.7" r="2.73"/><circle cx="116.6" cy="175.6" r="2.88"/><circle cx="113.4" cy="160.0" r="2.81"/><circle cx="117.0" cy="144.0" r="3.15"/><circle cx="125.1" cy="130.3" r="3.16"/><circle cx="136.8" cy="119.5" r="3.02"/><circle cx="152.3" cy="114.4" r="3.27"/><circle cx="167.9" cy="114.9" r="2.77"/><circle cx="182.4" cy="120.5" r="3.36"/><circle cx="194.7" cy="130.6" r="2.79"/><circle cx="203.8" cy="144.4" r="3.30"/><circle cx="209.9" cy="200.6" r="2.36"/><circle cx="205.3" cy="205.3" r="2.33"/><circle cx="200.6" cy="209.9" r="2.36"/><circle cx="211.7" cy="207.0" r="2.45"/><circle cx="207.0" cy="211.7" r="2.29"/><circle cx="213.5" cy="213.5" r="2.45"/><circle cx="119.4" cy="209.9" r="2.34"/><circle cx="114.7" cy="205.3" r="2.73"/><circle cx="110.1" cy="200.6" r="2.73"/><circle cx="113.0" cy="211.7" r="2.50"/><circle cx="108.3" cy="207.0" r="2.33"/><circle cx="106.5" cy="213.5" r="2.73"/><circle cx="110.1" cy="119.4" r="2.37"/><circle cx="114.7" cy="114.7" r="2.40"/><circle cx="119.4" cy="110.1" r="2.20"/><circle cx="108.3" cy="113.0" r="2.41"/><circle cx="113.0" cy="108.3" r="2.46"/><circle cx="106.5" cy="106.5" r="2.48"/><circle cx="200.6" cy="110.1" r="2.31"/><circle cx="205.3" cy="114.7" r="2.48"/><circle cx="209.9" cy="119.4" r="2.20"/><circle cx="207.0" cy="108.3" r="2.35"/><circle cx="211.7" cy="113.0" r="2.25"/><circle cx="213.5" cy="106.5" r="2.42"/></g>
 </svg><span style="font-family: 'Newsreader', Georgia, serif; font-size: 25px; color: #2A1F17">Bubikine Poklady</span></a>
-<nav aria-label="Kategórie" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px">
+<nav aria-label="Kategórie" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 0 22px; font-size: 16px">
 <a href="#obchod" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Náramky</a>
 <a href="#obchod" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Prstene</a>
 <a href="#obchod" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Náušnice</a>
@@ -80,17 +80,33 @@ html{scroll-behavior:smooth} img{max-width:100%}
 </div>
 </header>
 
-<section id="top" style="max-width: 1280px; margin: 0 auto; padding: 28px 28px 0; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
-<div style="flex: 1 1 440px; min-width: 0; padding: 44px 0; display: flex; flex-direction: column; justify-content: center">
-<p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #8C2A1E">Malé zlatníctvo · ručne robené</p>
-<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 62px; line-height: 1.04; letter-spacing: -0.01em">Zlaté šperky,<br><em style="font-style: italic">ktoré majú príbeh</em></h1>
-<p style="margin: 22px 0 0; max-width: 480px; font-size: 19px; color: #4A3A2A">Náramky, korálky a prstene zo zlata a kameňov. A staré šperky po babkách, ktoré dostanú nový tvar namiesto toho, aby skončili na váhe.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
-<a href="#obchod" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #2A1F17; color: #FBF3E2; text-decoration: none; border-radius: 30px; font-weight: 600">Pozrieť šperky</a>
-<a href="#premena" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #2A1F17; color: #2A1F17; text-decoration: none; border-radius: 30px; font-weight: 600">Mám staré zlato</a>
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 40px 28px 20px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 14px; font-family: 'Playwrite SK', cursive; font-size: 18px; color: #8C2A1E">ahoj, som Alžbetka</p>
+<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(36px, 6.2vw, 58px); line-height: 1.06; letter-spacing: -0.01em">Zlaté šperky, ktoré robím <span style="position: relative; white-space: nowrap">vlastnými rukami<svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -4px; width: 100%; height: 14px"><path d="M3 13 C 70 5, 150 17, 297 6" stroke="#B5432F" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span></h1>
+<p style="margin: 22px 0 0; max-width: 500px; font-size: 19px; color: #4A3A2A">Náramky, korálky a prstene zo zlata a pravých kameňov. Každý kus je jediný, má číslo a rodný list. A ak máte doma staré zlato po babke, urobím z neho niečo nové.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+<a href="#cesty" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #2A1F17; color: #FBF3E2; text-decoration: none; border-radius: 30px; font-weight: 600">Čo pre vás môžem urobiť</a>
+<a href="#obchod" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 1px solid #2A1F17; color: #2A1F17; text-decoration: none; border-radius: 30px; font-weight: 600">Pozrieť šperky</a>
 </div>
+<ul style="list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: #3E3226">
+<li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zlato 585 s puncom</li>
+<li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pravé kamene</li>
+<li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>30 dní na vrátenie</li>
+<li style="display: flex; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meradlo prsteňov zadarmo</li>
+</ul>
 </div>
-<div data-picture-slot style="flex: 1 1 480px; min-width: 0; min-height: 520px; border-radius: 6px; background: #D9CCB2; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/01.jpg') center / cover no-repeat" role="img" aria-label="Ruky pri práci v dielni"></div>
+<div style="flex: 1 1 420px; min-width: 0; position: relative; display: flex; justify-content: center; padding: 20px 0 40px">
+<figure style="position: relative; margin: 0; width: 78%; max-width: 400px; padding: 14px 14px 48px; background: #FFFDF8; box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 12px 30px rgba(60,40,20,0.14); transform: rotate(-2.5deg)">
+<span aria-hidden="true" style="position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(226, 208, 160, 0.75); transform: rotate(-3deg)"></span>
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #D9CCB2; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/alzbetka.jpg') center / cover no-repeat" role="img" aria-label="Alžbetka"></div>
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: 'Playwrite SK', cursive; font-size: 15px; color: #5C4A2E">staré domy, zlato a kamene</figcaption>
+</figure>
+<figure style="position: absolute; right: 2%; bottom: 0; margin: 0; width: 34%; max-width: 180px; padding: 8px 8px 26px; background: #FFFDF8; box-shadow: 0 8px 22px rgba(60,40,20,0.18); transform: rotate(5deg)">
+<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #D9CCB2; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; font-size: 13px; background: #D9CCB2 url('img/03.jpg') center / cover no-repeat" role="img" aria-label="Prsteň"></div>
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-family: 'Playwrite SK', cursive; font-size: 11px; color: #5C4A2E">poklad č. 002</figcaption>
+</figure>
+</div>
 </section>
 
 <sc-if value="{{ giftMode }}">
@@ -111,14 +127,41 @@ html{scroll-behavior:smooth} img{max-width:100%}
 </section>
 </sc-if>
 
-<section aria-label="Kategórie" style="max-width: 1280px; margin: 0 auto; padding: 48px 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<a href="#obchod" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/02.jpg') center / cover no-repeat" role="img" aria-label="Náramky"></span><span style="font-family: 'Newsreader', Georgia, serif; font-size: 22px">Náramky a korálky →</span></a>
-<a href="#obchod" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/03.jpg') center / cover no-repeat" role="img" aria-label="Prstene"></span><span style="font-family: 'Newsreader', Georgia, serif; font-size: 22px">Prstene →</span></a>
-<a href="#obchod" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/05.jpg') center / cover no-repeat" role="img" aria-label="Náušnice"></span><span style="font-family: 'Newsreader', Georgia, serif; font-size: 22px">Náušnice a prívesky →</span></a>
-<a href="#obchod" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/04.jpg') center / cover no-repeat" role="img" aria-label="Staré poklady"></span><span style="font-family: 'Newsreader', Georgia, serif; font-size: 22px">Staré poklady →</span></a>
+<section id="cesty" style="max-width: 1240px; margin: 0 auto; padding: 56px 28px 0">
+<h2 style="margin: 0 0 6px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 5vw, 42px); line-height: 1.1">Čo pre vás môžem urobiť</h2>
+<p style="margin: 0 0 26px; color: #4A3A2A">Tri cesty. Vyberte tú, ktorá je vaša.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<a href="#obchod" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: #2A1F17; background: #FBF7EF; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 0 #DED2BB">
+<span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 16 / 10; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/02.jpg') center / cover no-repeat" role="img" aria-label="Hotové šperky"></span>
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 24px; flex: 1">
+<span style="font-family: 'Playwrite SK', cursive; font-size: 15px; color: #8C2A1E">jedna</span>
+<span style="font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.15">Vybrať hotový šperk</span>
+<span style="color: #4A3A2A">Náramky, prstene a náušnice, ktoré sú pripravené hneď. Každý len raz.</span>
+<span style="margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><strong>od 180 €</strong><span style="font-weight: 700; text-decoration: underline">Pozrieť šperky →</span></span>
+</span>
+</a>
+<a href="#na-mieru" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: #FBF3E2; background: #2A1F17; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 0 #DED2BB">
+<span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 16 / 10; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/11.jpg') center / cover no-repeat" role="img" aria-label="Šperk na mieru"></span>
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 24px; flex: 1">
+<span style="font-family: 'Playwrite SK', cursive; font-size: 15px; color: #E9C77E">dva</span>
+<span style="font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.15">Šperk podľa vášho príbehu</span>
+<span style="color: #E9DCC0">Poviete mi, pre koho je a čo má pripomínať. Návrh vám nakreslím zadarmo.</span>
+<span style="margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><strong>od 290 €</strong><span style="font-weight: 700; text-decoration: underline">Ako to funguje →</span></span>
+</span>
+</a>
+<a href="#premena" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; text-decoration: none; color: #2A1F17; background: #FBF7EF; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 0 #DED2BB">
+<span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 16 / 10; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/08.jpg') center / cover no-repeat" role="img" aria-label="Staré zlato"></span>
+<span style="display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 24px; flex: 1">
+<span style="font-family: 'Playwrite SK', cursive; font-size: 15px; color: #8C2A1E">tri</span>
+<span style="font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.15">Premeniť staré zlato</span>
+<span style="color: #4A3A2A">Babkina retiazka alebo prsteň nemusí skončiť vo výkupe. Hodnotu zlata vám odpočítam z ceny.</span>
+<span style="margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><strong>platíte len prácu</strong><span style="font-weight: 700; text-decoration: underline">Spočítať →</span></span>
+</span>
+</a>
+</div>
 </section>
 
-<section id="obchod" style="max-width: 1280px; margin: 0 auto; padding: 64px 28px 0">
+<section id="obchod" style="max-width: 1280px; margin: 0 auto; padding: 72px 28px 0">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px">
 <h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Nové v obchode</h2>
 <div role="group" aria-label="Filtrovať" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -216,50 +259,61 @@ html{scroll-behavior:smooth} img{max-width:100%}
 </div>
 </section>
 
-<section aria-label="Prečo u nás" style="max-width: 1280px; margin: 0 auto; padding: 64px 28px 0">
-<ul style="list-style: none; margin: 0; padding: 26px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; border-top: 1px solid #DED2BB; border-bottom: 1px solid #DED2BB">
-<li style="display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C2A1E" stroke-width="1.5"><path d="M4 20l8-8M10 6l8 8M12 4l8 8-4 4-8-8z"/></svg><span><strong style="display: block">Ručne v dielni</strong><span style="color: #4A3A2A; font-size: 15px">Od tavenia po leštenie</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C2A1E" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="#8C2A1E"/></svg><span><strong style="display: block">Každý kus jediný</strong><span style="color: #4A3A2A; font-size: 15px">Nič sa neopakuje</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C2A1E" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><strong style="display: block">Rodný list šperku</strong><span style="color: #4A3A2A; font-size: 15px">Pôvod zlata a príbeh</span></span></li>
-<li style="display: flex; gap: 14px; align-items: flex-start"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C2A1E" stroke-width="1.5"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><span><strong style="display: block">Balené ako darček</strong><span style="color: #4A3A2A; font-size: 15px">Krabička s pečaťou</span></span></li>
-</ul>
+<section id="na-mieru" style="max-width: 1240px; margin: 0 auto; padding: 72px 28px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; position: sticky; top: 90px">
+<p style="margin: 0 0 8px; font-family: 'Playwrite SK', cursive; font-size: 16px; color: #8C2A1E">šperk na mieru</p>
+<h2 style="margin: 0 0 14px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 5vw, 42px); line-height: 1.1">Príbeh, ktorý sa dá nosiť</h2>
+<p style="margin: 0 0 22px; color: #4A3A2A; font-size: 18px">Nemusíte vedieť, ako má vyzerať. Stačí povedať, pre koho je. Zvyšok nájdeme spolu a celý čas vidíte, čo sa deje.</p>
+<div style="position: relative; padding: 22px 24px; background: #8C2A1E; color: #FBF3E2; border-radius: 8px">
+<strong style="display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 23px; margin-bottom: 6px">Zaplatíte, až keď sa vám návrh páči</strong>
+<span style="color: #F1DFC0">Ak sa vám ani po úpravách nebude páčiť, neplatíte nič. Žiadne riziko, žiadne zálohy vopred.</span>
+</div>
+<p style="margin: 16px 0 0; font-size: 15px; color: #5C4E3E">Beriem len 4 šperky na mieru mesačne, aby každý dostal dosť času.</p>
+<a href="napiste.html" style="display: inline-flex; align-items: center; min-height: 52px; margin-top: 18px; padding: 0 28px; background: #2A1F17; color: #FBF3E2; text-decoration: none; border-radius: 30px; font-weight: 600">Napísať svoj príbeh</a>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: 26px 28px; background: #FBF7EF; border-radius: 8px">
+<p style="margin: 0 0 4px; font-weight: 700">Čo všetko dostanete</p>
+<ul style="list-style: none; margin: 0; padding: 0"><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Osobná konzultácia</strong><span style="font-size: 15px; color: #5C4E3E">telefonicky alebo pri káve</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">zadarmo</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Ručne kreslený návrh</strong><span style="font-size: 15px; color: #5C4E3E">kým sa vám nepáči, upravujem</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">zadarmo</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Šperk zo zlata 585 s pravým kameňom</strong><span style="font-size: 15px; color: #5C4E3E">ručne, v mojej dielni</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">cena podľa návrhu</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Sledovanie výroby online</strong><span style="font-size: 15px; color: #5C4E3E">fotky z každej fázy</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">v cene</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Rodný list s pôvodom a QR kódom</strong><span style="font-size: 15px; color: #5C4E3E">príbeh šperku navždy pri ňom</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">v cene</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Darčeková krabička s pečaťou</strong><span style="font-size: 15px; color: #5C4E3E">pripravená na odovzdanie</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">v cene</span></li><li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #CDBB98"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex: none; margin-top: 4px"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#8C2A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="flex: 1"><strong style="display: block">Čistenie a leštenie</strong><span style="font-size: 15px; color: #5C4E3E">kedykoľvek, celý život šperku</span></span><span style="flex: none; font-size: 15px; font-weight: 700; color: #8C2A1E">zadarmo</span></li></ul>
+<p style="margin: 18px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="color: #4A3A2A">Šperk na mieru</span><span style="font-family: 'Newsreader', Georgia, serif; font-size: 30px">od 290 €</span></p>
+</div>
+</div>
 </section>
 
-<section id="premena" style="max-width: 1280px; margin: 0 auto; padding: 64px 28px 0">
-<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 24px">
-<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Staré zlato, nový šperk</h2>
-<p style="flex: 0 1 520px; margin: 0; color: #4A3A2A">Zabudnutú retiazku po babke nemusíte predať na gramy. Roztavím ju, urobím z nej zlaté zrnká a z nich nový šperk, ktorý si pôvod nesie ďalej.</p>
-</div>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
-<li style="display: flex; flex-direction: column; gap: 10px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/08.jpg') center / cover no-repeat" role="img" aria-label="Stará retiazka"></span><span><strong>1. Prinesiete šperk</strong> a poviete jeho príbeh</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/09.jpg') center / cover no-repeat" role="img" aria-label="Tavenie"></span><span><strong>2. Roztavím ho</strong> v dielni, zlato ostáva vaše</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/10.jpg') center / cover no-repeat" role="img" aria-label="Zlaté zrnká"></span><span><strong>3. Urobím zrnká</strong> starou etruskou technikou</span></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/03.jpg') center / cover no-repeat" role="img" aria-label="Nový šperk"></span><span><strong>4. Vznikne nový šperk</strong> s rodným listom</span></li>
+<section id="premena" style="max-width: 1240px; margin: 0 auto; padding: 72px 28px 0">
+<h2 style="margin: 0 0 6px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 5vw, 42px); line-height: 1.1">Staré zlato, nový šperk</h2>
+<p style="margin: 0 0 26px; max-width: 640px; color: #4A3A2A">Vo výkupe dostanete len cenu za gram a šperk zmizne v tavičke. U mňa sa hodnota vášho zlata celá odpočíta z ceny nového šperku a jeho príbeh ide ďalej.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<ol style="flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/08.jpg') center / cover no-repeat" role="img" aria-label="Stará retiazka"></span><span><strong>1.</strong> Prinesiete alebo pošlete šperk</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/09.jpg') center / cover no-repeat" role="img" aria-label="Tavenie"></span><span><strong>2.</strong> Roztavím ho, zlato ostáva vaše</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/10.jpg') center / cover no-repeat" role="img" aria-label="Zlaté zrnká"></span><span><strong>3.</strong> Urobím zrnká etruskou technikou</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span data-picture-slot style="display: flex; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #D9CCB2; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/03.jpg') center / cover no-repeat" role="img" aria-label="Nový šperk"></span><span><strong>4.</strong> Vznikne nový šperk s rodným listom</span></li>
 </ol>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
-<a href="napiste.html" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: #8C2A1E; color: #FBF3E2; text-decoration: none; border-radius: 30px; font-weight: 600">Ponúknuť starý šperk</a>
-<span style="display: inline-flex; align-items: center; color: #4A3A2A; font-size: 15px">Alebo vám ho férovo vykúpim.</span>
-</div>
-</section>
-
-<section style="max-width: 1280px; margin: 0 auto; padding: 64px 28px 0">
-<div style="display: flex; flex-wrap: wrap; background: #2A1F17; color: #E9DCC0; border-radius: 6px; overflow: hidden">
-<div data-picture-slot style="flex: 1 1 380px; min-width: 0; min-height: 360px; background: #4A3A2A; display: flex; align-items: center; justify-content: center; color: #E9DCC0; font-style: italic; background: #D9CCB2 url('img/11.jpg') center / cover no-repeat" role="img" aria-label="Krabička s pečaťou"></div>
-<div style="flex: 1 1 440px; min-width: 0; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center">
-<h2 style="margin: 0 0 14px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.12; color: #FBF3E2">Šperk na mieru podľa vášho príbehu</h2>
-<p style="margin: 0 0 24px; font-size: 18px">Napíšte, pre koho je a čo má pripomínať. Nakreslím návrh a celú výrobu môžete sledovať online, od tavenia po leštenie.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="napiste.html" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: #D9B86A; color: #2A1F17; text-decoration: none; border-radius: 30px; font-weight: 700">Napísať príbeh</a>
-<a href="sledovanie.html" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 8px; color: #E9DCC0">Ako vyzerá sledovanie →</a>
-</div>
+<div style="flex: 1 1 320px; min-width: 0; padding: 26px 26px 24px; background: #2A1F17; color: #E9DCC0; border-radius: 8px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 26px; color: #FBF3E2">Koľko má vaše zlato?</p>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px">Hmotnosť v gramoch (odhad stačí)</span><input type="number" inputmode="decimal" min="0" step="0.1" value="{{ grams }}" onInput="{{ setGrams }}" style="min-height: 50px; padding: 0 14px; border: none; border-radius: 6px; background: #FBF7EF; color: #2A1F17; font-size: 20px"></label>
+<div role="group" aria-label="Rýdzosť" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ purities }}" as="item" hint-placeholder-count="3"><button type="button" aria-pressed="{{ item.on }}" onClick="{{ item.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; cursor: pointer; background: {{ item.bg }}; color: {{ item.fg }}; border: 1px solid #D9B86A; font-size: 15px">{{ item.label }}</button></sc-for></div>
+<p style="margin: 4px 0 0; font-size: 15px">Orientačná hodnota zlata</p>
+<p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 44px; line-height: 1; color: #D9B86A">{{ goldValue }}</p>
+<p style="margin: 0; font-size: 14px; color: #CDBB98">Celú ju odpočítam z ceny nového šperku. Presnú sumu poviem po prezretí, podľa aktuálneho kurzu zlata.</p>
+<a href="napiste.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: auto; padding: 0 22px; background: #D9B86A; color: #2A1F17; text-decoration: none; border-radius: 30px; font-weight: 700">Poslať fotku šperku</a>
 </div>
 </div>
 </section>
 
-<section id="kontakt" style="max-width: 1280px; margin: 0 auto; padding: 64px 28px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-<div data-picture-slot style="flex: 1 1 360px; min-width: 0; max-width: 460px; aspect-ratio: 4 / 5; border-radius: 6px; background: #D9CCB2; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/alzbetka.jpg') center / cover no-repeat" role="img" aria-label="Alžbetka"></div>
-<div style="flex: 1 1 420px; min-width: 0">
-<h2 style="margin: 0 0 16px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Môj príbeh</h2>
+<section id="otazky" style="max-width: 880px; margin: 0 auto; padding: 72px 28px 0">
+<h2 style="margin: 0 0 18px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 40px">Časté otázky</h2>
+<details style="border-top: 1px solid #DED2BB; padding: 4px 0"><summary style="min-height: 52px; display: flex; align-items: center; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Je zlato skutočné a puncované?</summary><p style="margin: 0 0 18px; color: #4A3A2A">Áno. Pracujem so zlatom 585 (14 karátov), každý šperk má punc. Kamene sú pravé, nie zirkóny.</p></details><details style="border-top: 1px solid #DED2BB; padding: 4px 0"><summary style="min-height: 52px; display: flex; align-items: center; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Ako zistím veľkosť prsteňa?</summary><p style="margin: 0 0 18px; color: #4A3A2A">Pošlem vám zadarmo papierové meradlo. Ak veľkosť nesedí, prvú úpravu urobím bezplatne.</p></details><details style="border-top: 1px solid #DED2BB; padding: 4px 0"><summary style="min-height: 52px; display: flex; align-items: center; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Môžem šperk vrátiť?</summary><p style="margin: 0 0 18px; color: #4A3A2A">Hotový šperk do 30 dní, bez udania dôvodu. Šperk na mieru vrátiť nemožno, preto platíte až po schválení návrhu.</p></details><details style="border-top: 1px solid #DED2BB; padding: 4px 0"><summary style="min-height: 52px; display: flex; align-items: center; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Ako dlho trvá šperk na mieru?</summary><p style="margin: 0 0 18px; color: #4A3A2A">Zvyčajne 3 až 5 týždňov od schválenia návrhu. Celý čas vidíte fotky z dielne.</p></details><details style="border-top: 1px solid #DED2BB; padding: 4px 0"><summary style="min-height: 52px; display: flex; align-items: center; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Opravujete aj staré šperky?</summary><p style="margin: 0 0 18px; color: #4A3A2A">Áno, retiazky, zapínanie aj prstene. Pošlite mi fotku a poviem vám cenu vopred.</p></details><div style="border-top: 1px solid #DED2BB"></div>
+</section>
+
+<section id="kontakt" style="max-width: 1240px; margin: 0 auto; padding: 72px 28px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<figure style="position: relative; flex: 0 1 380px; min-width: 0; margin: 0 auto; padding: 14px 14px 46px; background: #FFFDF8; box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 12px 30px rgba(60,40,20,0.14); transform: rotate(1.8deg)">
+<span aria-hidden="true" style="position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(226, 208, 160, 0.75); transform: rotate(-3deg)"></span>
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #D9CCB2; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/alzbetka2.jpg') center / cover no-repeat" role="img" aria-label="Alžbetka pri jazere"></div>
+</figure>
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 5vw, 42px); line-height: 1.1">Môj príbeh</h2>
 <div style="padding: 26px 28px; border: 2px dashed #B9A27A; border-radius: 6px; background: #FBF7EF">
 <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.5; color: #4A3A2A">Alžbetka, toto miesto je tvoje. Napíš sem vlastnými slovami, kto si, čo ťa na zlate a kameňoch baví a prečo si začala. Nikto to nenapíše za teba.</p>
 </div>
@@ -302,7 +356,7 @@ class Component extends DCLogic {
       gift = window.localStorage.getItem('bp_darcek') === '1';
       seen = window.localStorage.getItem('bp_sprava_videna') === '1';
     } catch (e) {}
-    this.state = { gift: gift, open: gift && !seen, playing: false, filter: 'all', cart: 0, added: {} };
+    this.state = { gift: gift, open: gift && !seen, playing: false, filter: 'all', cart: 0, added: {}, grams: '6', purity: '585' };
   }
   markSeen() { try { window.localStorage.setItem('bp_sprava_videna', '1'); } catch (e) {} }
   renderVals() {
@@ -319,6 +373,10 @@ class Component extends DCLogic {
       closeMsg: () => { this.markSeen(); const a = document.getElementById('sprava'); if (a) a.pause(); this.setState({ open: false, playing: false }); },
       openMsg: () => this.setState({ open: true }),
       filters: cats.map(([id, label]) => ({ label, on: f === id ? 'true' : 'false', bg: f === id ? '#2A1F17' : 'transparent', fg: f === id ? '#FBF3E2' : '#2A1F17', pick: () => this.setState({ filter: id }) })),
+      grams: s.grams,
+      setGrams: (e) => this.setState({ grams: e.target.value }),
+      purities: [['585', '585 (14 k)'], ['750', '750 (18 k)'], ['375', '375 (9 k)']].map(([id, label]) => ({ label, on: s.purity === id ? 'true' : 'false', bg: s.purity === id ? '#D9B86A' : 'transparent', fg: s.purity === id ? '#2A1F17' : '#E9DCC0', pick: () => this.setState({ purity: id }) })),
+      goldValue: (() => { const g = parseFloat(String(s.grams).replace(',', '.')) || 0; const rate = { '585': 58, '750': 74, '375': 37 }[s.purity]; return Math.round(g * rate) + ' €'; })(),
       cart: s.cart, cartBg: s.cart ? '#8C2A1E' : '#8A7A66',
       s1: show('naramky'), s2: show('prstene'), s3: show('stare'), s4: show('nausnice'), s5: show('nausnice'), s6: show('naramky'),
       a1: add(1), a2: add(2), a3: add(3), a4: add(4), a5: add(5), a6: add(6),
