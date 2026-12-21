@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sledovanie šperku – Bubikine Poklady</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poltawski+Nowy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+SK&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1E8D6}
+a{color:#8C2A1E}a:hover{color:#2A1F17}
+input,textarea,select,button{font-family:'Karla',system-ui,sans-serif}
+
+html{scroll-behavior:smooth} img{max-width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="background: #F1E8D6; color: #2A1F17; font-family: 'Karla', system-ui, sans-serif; font-size: 19px; line-height: 1.6">
+<p style="margin: 0; padding: 10px 24px; text-align: center; font-family: 'Newsreader', Georgia, serif; font-size: 13px; letter-spacing: 0.22em; color: #E9D9AE; background: #2A1F17">ZLATO Z RÚK ALŽBETKY · STARÉ ŠPERKY S NOVÝM PRÍBEHOM</p>
+<header style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 1px solid #C9AE76">
+<a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #5E431A">
+<svg role="img" aria-label="Logo Bubikine Poklady" width="52" height="52" viewBox="0 0 320 320" style="display:block">
+<defs><path id="topS1" d="M52 160A108 108 0 0 1 268 160"/><path id="botS1" d="M32 160A128 128 0 0 0 288 160"/></defs>
+<path d="M312.9 160.0 Q312.9 160.0 312.8 166.7 Q312.7 173.4 311.7 180.0 Q310.6 186.6 308.8 193.0 Q307.1 199.4 305.3 205.8 Q303.4 212.2 300.4 218.1 Q297.4 224.1 294.3 229.9 Q291.2 235.8 287.2 241.0 Q283.2 246.3 278.9 251.2 Q274.7 256.2 270.2 261.0 Q265.7 265.7 261.0 270.2 Q256.3 274.7 250.9 278.4 Q245.4 282.0 240.1 285.8 Q234.8 289.5 229.3 293.2 Q223.8 296.8 217.9 300.0 Q212.1 303.1 205.8 305.3 Q199.5 307.5 193.1 309.2 Q186.6 310.8 180.0 312.2 Q173.4 313.6 166.7 313.3 Q160.0 312.9 153.3 313.0 Q146.6 313.1 140.1 311.6 Q133.5 310.2 127.1 308.4 Q120.7 306.7 114.4 304.7 Q108.1 302.6 101.9 300.2 Q95.7 297.8 89.6 295.2 Q83.5 292.5 78.0 288.7 Q72.5 285.0 67.0 281.2 Q61.4 277.5 56.5 273.0 Q51.5 268.5 47.2 263.4 Q42.9 258.2 39.0 252.9 Q35.0 247.5 32.0 241.6 Q29.0 235.6 26.3 229.6 Q23.5 223.6 21.2 217.5 Q18.8 211.4 16.7 205.2 Q14.6 199.0 13.4 192.5 Q12.2 186.1 11.3 179.6 Q10.5 173.1 9.9 166.5 Q9.4 160.0 9.7 153.4 Q9.9 146.9 10.8 140.4 Q11.6 133.8 12.6 127.3 Q13.6 120.8 15.6 114.5 Q17.5 108.1 20.1 102.1 Q22.7 96.0 25.3 89.9 Q28.0 83.8 31.3 78.0 Q34.6 72.2 38.2 66.5 Q41.8 60.8 46.2 55.7 Q50.6 50.6 55.7 46.2 Q60.8 41.7 65.9 37.3 Q71.0 32.9 77.1 29.9 Q83.2 27.0 89.2 24.1 Q95.3 21.2 101.5 18.9 Q107.8 16.6 114.4 15.4 Q120.9 14.2 127.4 12.9 Q133.8 11.6 140.4 11.2 Q146.9 10.8 153.5 10.0 Q160.0 9.3 166.6 9.4 Q173.2 9.4 179.7 10.2 Q186.3 10.9 192.8 12.0 Q199.4 13.1 205.6 15.3 Q211.8 17.6 218.0 20.0 Q224.2 22.3 230.0 25.5 Q235.8 28.8 241.2 32.5 Q246.7 36.2 251.8 40.4 Q256.9 44.6 261.9 48.8 Q266.9 53.1 271.5 57.8 Q276.1 62.6 280.1 67.8 Q284.1 73.1 288.0 78.5 Q292.0 83.8 295.0 89.7 Q298.0 95.6 301.2 101.5 Q304.4 107.4 306.5 113.8 Q308.7 120.2 310.4 126.7 Q312.1 133.2 312.8 139.9 Q313.5 146.6 313.2 153.3Z" fill="none" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><circle cx="299.8" cy="159.3" r="2.28"/><circle cx="300.0" cy="172.7" r="2.68"/><circle cx="297.3" cy="187.2" r="2.10"/><circle cx="294.0" cy="199.5" r="2.21"/><circle cx="288.5" cy="214.2" r="2.05"/><circle cx="282.9" cy="227.1" r="2.13"/><circle cx="275.7" cy="237.5" r="2.38"/><circle cx="267.8" cy="250.2" r="2.49"/><circle cx="259.3" cy="258.4" r="2.15"/><circle cx="248.3" cy="268.7" r="2.54"/><circle cx="237.9" cy="275.8" r="2.57"/><circle cx="225.1" cy="284.6" r="2.56"/><circle cx="212.9" cy="290.0" r="2.19"/><circle cx="200.5" cy="293.8" r="2.06"/><circle cx="188.5" cy="296.7" r="2.21"/><circle cx="173.3" cy="300.1" r="2.33"/><circle cx="158.8" cy="300.8" r="2.66"/><circle cx="146.7" cy="298.9" r="2.19"/><circle cx="133.6" cy="297.0" r="2.44"/><circle cx="118.1" cy="294.2" r="2.35"/><circle cx="105.8" cy="289.6" r="2.09"/><circle cx="93.3" cy="283.8" r="2.55"/><circle cx="81.7" cy="276.0" r="2.16"/><circle cx="70.7" cy="267.5" r="2.56"/><circle cx="60.2" cy="257.9" r="2.30"/><circle cx="50.7" cy="248.1" r="2.15"/><circle cx="44.6" cy="238.3" r="2.63"/><circle cx="36.6" cy="225.0" r="2.58"/><circle cx="29.9" cy="212.4" r="2.27"/><circle cx="26.6" cy="200.3" r="2.05"/><circle cx="22.2" cy="186.1" r="2.38"/><circle cx="20.7" cy="172.5" r="2.60"/><circle cx="20.5" cy="159.1" r="2.20"/><circle cx="21.0" cy="146.9" r="2.42"/><circle cx="22.7" cy="133.4" r="2.12"/><circle cx="26.6" cy="118.3" r="2.34"/><circle cx="30.1" cy="106.0" r="2.31"/><circle cx="37.1" cy="93.0" r="2.38"/><circle cx="44.3" cy="82.6" r="2.33"/><circle cx="51.8" cy="72.4" r="2.56"/><circle cx="60.4" cy="61.7" r="2.51"/><circle cx="71.5" cy="51.9" r="2.38"/><circle cx="82.1" cy="43.1" r="2.11"/><circle cx="94.3" cy="36.8" r="2.22"/><circle cx="107.1" cy="30.4" r="2.40"/><circle cx="119.9" cy="25.2" r="2.33"/><circle cx="133.0" cy="22.6" r="2.37"/><circle cx="146.8" cy="20.7" r="2.39"/><circle cx="159.9" cy="19.3" r="2.49"/><circle cx="174.8" cy="20.1" r="2.21"/><circle cx="187.6" cy="22.0" r="2.58"/><circle cx="199.5" cy="26.3" r="2.33"/><circle cx="212.3" cy="30.6" r="2.09"/><circle cx="226.6" cy="36.4" r="2.62"/><circle cx="237.2" cy="42.8" r="2.47"/><circle cx="248.4" cy="50.7" r="2.67"/><circle cx="258.9" cy="59.9" r="2.30"/><circle cx="268.8" cy="70.7" r="2.58"/><circle cx="275.8" cy="81.5" r="2.37"/><circle cx="282.8" cy="93.8" r="2.25"/><circle cx="288.9" cy="107.3" r="2.40"/><circle cx="293.2" cy="119.4" r="2.25"/><circle cx="297.4" cy="133.0" r="2.08"/><circle cx="299.9" cy="147.6" r="2.67"/></g>
+<path d="M252.4 160.0 Q252.4 160.0 252.1 164.8 Q251.9 169.7 250.9 174.4 Q250.0 179.1 248.7 183.8 Q247.3 188.4 245.5 192.8 Q243.8 197.3 241.7 201.6 Q239.6 206.0 236.8 209.9 Q233.9 213.7 230.9 217.4 Q227.8 221.1 224.4 224.4 Q221.0 227.8 217.4 230.9 Q213.8 234.0 209.7 236.5 Q205.6 238.9 201.4 241.3 Q197.3 243.7 192.8 245.5 Q188.4 247.4 183.8 248.8 Q179.2 250.3 174.4 251.0 Q169.6 251.8 164.8 252.0 Q160.0 252.2 155.2 251.8 Q150.4 251.3 145.6 250.6 Q140.9 249.9 136.2 248.7 Q131.6 247.5 126.9 246.1 Q122.3 244.7 117.9 242.6 Q113.5 240.6 109.4 237.9 Q105.4 235.1 101.6 232.1 Q97.8 229.1 94.5 225.5 Q91.1 222.0 88.3 218.1 Q85.4 214.2 83.0 210.0 Q80.5 205.9 78.6 201.5 Q76.6 197.1 75.1 192.6 Q73.7 188.1 72.5 183.4 Q71.4 178.8 70.5 174.2 Q69.5 169.5 69.1 164.8 Q68.8 160.0 68.8 155.2 Q68.9 150.4 69.4 145.6 Q69.9 140.9 71.2 136.2 Q72.4 131.6 74.2 127.1 Q75.9 122.6 78.0 118.2 Q80.1 113.9 82.6 109.8 Q85.2 105.6 88.3 101.9 Q91.4 98.2 94.6 94.6 Q97.8 90.9 101.6 87.9 Q105.4 84.8 109.5 82.2 Q113.6 79.6 118.0 77.5 Q122.4 75.5 127.0 74.0 Q131.6 72.5 136.2 71.3 Q140.9 70.1 145.7 69.5 Q150.4 68.8 155.2 68.4 Q160.0 68.0 164.8 68.3 Q169.6 68.7 174.3 69.5 Q179.1 70.2 183.7 71.5 Q188.3 72.8 192.7 74.7 Q197.2 76.5 201.3 78.8 Q205.5 81.1 209.4 83.9 Q213.3 86.7 216.9 89.7 Q220.6 92.7 224.1 95.9 Q227.6 99.2 230.8 102.7 Q233.9 106.3 236.9 110.1 Q239.8 113.9 242.1 118.2 Q244.5 122.4 246.6 126.8 Q248.7 131.2 250.0 135.9 Q251.2 140.6 251.7 145.5 Q252.2 150.3 252.3 155.2Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text font-family="Poltawski Nowy, serif" font-size="25" font-weight="500" letter-spacing="7" fill="currentColor" text-anchor="middle"><textPath href="#topS1" startOffset="50%">BUBIKINE</textPath></text>
+<text font-family="Poltawski Nowy, serif" font-size="25" font-weight="500" letter-spacing="7" fill="currentColor" text-anchor="middle"><textPath href="#botS1" startOffset="50%">POKLADY</textPath></text>
+<path d="M36 154h12l-6 10z M272 154h12l-6 10z" fill="currentColor"/>
+<g fill="currentColor"><circle cx="160" cy="160" r="12"/><circle cx="186.7" cy="159.8" r="4.82"/><circle cx="178.8" cy="179.0" r="4.96"/><circle cx="160.0" cy="187.5" r="6.00"/><circle cx="141.3" cy="178.9" r="6.15"/><circle cx="132.8" cy="160.0" r="4.90"/><circle cx="140.6" cy="140.9" r="5.40"/><circle cx="159.8" cy="132.5" r="5.72"/><circle cx="178.9" cy="141.4" r="6.05"/><circle cx="206.5" cy="159.6" r="3.11"/><circle cx="203.3" cy="175.6" r="3.52"/><circle cx="195.0" cy="189.1" r="3.18"/><circle cx="182.9" cy="199.2" r="2.86"/><circle cx="168.3" cy="204.8" r="2.99"/><circle cx="152.1" cy="205.7" r="2.97"/><circle cx="137.2" cy="199.4" r="3.02"/><circle cx="125.3" cy="189.7" r="2.73"/><circle cx="116.6" cy="175.6" r="2.88"/><circle cx="113.4" cy="160.0" r="2.81"/><circle cx="117.0" cy="144.0" r="3.15"/><circle cx="125.1" cy="130.3" r="3.16"/><circle cx="136.8" cy="119.5" r="3.02"/><circle cx="152.3" cy="114.4" r="3.27"/><circle cx="167.9" cy="114.9" r="2.77"/><circle cx="182.4" cy="120.5" r="3.36"/><circle cx="194.7" cy="130.6" r="2.79"/><circle cx="203.8" cy="144.4" r="3.30"/><circle cx="209.9" cy="200.6" r="2.36"/><circle cx="205.3" cy="205.3" r="2.33"/><circle cx="200.6" cy="209.9" r="2.36"/><circle cx="211.7" cy="207.0" r="2.45"/><circle cx="207.0" cy="211.7" r="2.29"/><circle cx="213.5" cy="213.5" r="2.45"/><circle cx="119.4" cy="209.9" r="2.34"/><circle cx="114.7" cy="205.3" r="2.73"/><circle cx="110.1" cy="200.6" r="2.73"/><circle cx="113.0" cy="211.7" r="2.50"/><circle cx="108.3" cy="207.0" r="2.33"/><circle cx="106.5" cy="213.5" r="2.73"/><circle cx="110.1" cy="119.4" r="2.37"/><circle cx="114.7" cy="114.7" r="2.40"/><circle cx="119.4" cy="110.1" r="2.20"/><circle cx="108.3" cy="113.0" r="2.41"/><circle cx="113.0" cy="108.3" r="2.46"/><circle cx="106.5" cy="106.5" r="2.48"/><circle cx="200.6" cy="110.1" r="2.31"/><circle cx="205.3" cy="114.7" r="2.48"/><circle cx="209.9" cy="119.4" r="2.20"/><circle cx="207.0" cy="108.3" r="2.35"/><circle cx="211.7" cy="113.0" r="2.25"/><circle cx="213.5" cy="106.5" r="2.42"/></g>
+</svg>
+<span style="font-family: 'Newsreader', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.18em; color: #2A1F17">BUBIKINE POKLADY</span>
+</a>
+<nav aria-label="Hlavné menu" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.12em">
+<a href="index.html" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; color: #2A1F17">POKLADY</a>
+<a href="napiste.html" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; color: #2A1F17">STARÉ ZLATO</a>
+<a href="napiste.html" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; color: #2A1F17">NA MIERU</a>
+<a href="kosik.html" style="text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; color: #2A1F17">KOŠÍK</a>
+</nav>
+</header>
+
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 60px 32px 110px">
+<p style="margin: 0 0 8px; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.24em; color: #8C2A1E">ŠPERK NA MIERU · Č. M-001</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 44px">
+<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.08">Prsteň pre [meno]</h1>
+<p style="margin: 0; font-size: 19px; color: #3E3226">Hotový približne <strong style="font-weight: 700">[dátum]</strong> · {{ progressText }}</p>
+</div>
+
+<div aria-hidden="true" style="height: 6px; margin-bottom: 48px; background: #DCCDAB"><div style="height: 6px; width: {{ progressW }}; background: #8C2A1E"></div></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<ol style="flex: 1 1 300px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ stages }}" as="item" hint-placeholder-count="6">
+<li><button type="button" onClick="{{ item.pick }}" aria-current="{{ item.cur }}" style="width: 100%; min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 8px 16px; cursor: pointer; text-align: left; background: {{ item.bg }}; color: #2A1F17; border: 1px solid {{ item.bd }}">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: {{ item.dotBg }}; border: 2px solid {{ item.dotBd }}; color: #FBF3E2; font-size: 15px">{{ item.mark }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="font-family: 'Newsreader', Georgia, serif; font-size: 19px">{{ item.label }}</span><span style="font-size: 15px; color: #4A3A2A">{{ item.status }}</span></span>
+</button></li>
+</sc-for>
+</ol>
+
+<section style="flex: 999 1 560px; min-width: 0; padding: 34px 36px; background: #FBF5E8; border: 1px solid #C9AE76">
+<p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.2em; color: #8C2A1E">{{ viewNum }} · {{ viewStatus }}</p>
+<h2 style="margin: 6px 0 20px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.15">{{ viewLabel }}</h2>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #DCCDAB; display: flex; align-items: center; justify-content: center; color: #4A3A2A; font-style: italic; background: #D9CCB2 url('img/01.png') center / cover no-repeat" role="img" aria-label="Fotka z dielne"></div>
+<div style="display: flex; gap: 16px; margin-top: 22px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #8C2A1E; color: #FBF3E2; display: flex; align-items: center; justify-content: center; font-family: 'Playwrite SK', cursive; font-size: 15px">A</span>
+<p style="margin: 0; font-size: 19px; color: #3E3226">{{ viewNote }}</p>
+</div>
+
+<sc-if value="{{ askApproval }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 28px; padding: 24px; background: #2A1F17; color: #F1E8D6">
+<p style="margin: 0 0 16px; font-size: 20px">Páči sa vám návrh? Kým ho neschválite, nič netavím.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{ approve }}" style="min-height: 54px; padding: 0 26px; border: none; background: #D9B86A; color: #2A1F17; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.14em">PÁČI SA MI, MÔŽEŠ ZAČAŤ</button>
+<button type="button" onClick="{{ wantChange }}" style="min-height: 54px; padding: 0 22px; border: 1px solid #F1DFC0; background: transparent; color: #FBF3E2; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.14em">CHCEM NIEČO ZMENIŤ</button>
+</div>
+<sc-if value="{{ changing }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px"><span style="font-size: 17px">Čo by ste chceli inak?</span><textarea rows="3" style="padding: 12px 14px; border: 1px solid #8A7046; background: #FBF7EE; color: #2A1F17; font-size: 17px"></textarea></label>
+<button type="button" onClick="{{ sendChange }}" style="margin-top: 12px; min-height: 50px; padding: 0 22px; border: none; background: #8C2A1E; color: #FBF3E2; cursor: pointer; font-family: 'Newsreader', Georgia, serif; font-size: 14px; letter-spacing: 0.14em">POSLAŤ ALŽBETKE</button>
+</sc-if>
+<sc-if value="{{ changeSent }}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 0 0; font-style: italic; color: #E9C77E">Poslané. Upravím návrh a dám vám vedieť.</p></sc-if>
+</div>
+</sc-if>
+</section>
+</div>
+
+<p style="margin: 48px 0 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 16px; color: #4A3A2A">Ukážka pre prezentáciu: <button type="button" onClick="{{ demoNext }}" style="min-height: 44px; padding: 0 16px; border: 1px dashed #5E431A; background: transparent; color: #2A1F17; cursor: pointer; font-size: 16px">posunúť šperk o fázu</button><button type="button" onClick="{{ demoReset }}" style="min-height: 44px; padding: 0 16px; border: 1px dashed #5E431A; background: transparent; color: #2A1F17; cursor: pointer; font-size: 16px">začať odznova</button></p>
+</main>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { stage: 1, view: 1, changing: false, changeSent: false }; }
+  renderVals() {
+    const s = this.state;
+    const nums = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+    const st = [
+      ['Príbeh prijatý', 'Ďakujem za váš príbeh. Prečítala som si ho niekoľkokrát a už mám prvé nápady.'],
+      ['Návrh', 'Takto si prsteň predstavujem: zrnká okolo kameňa ako malé slnko. Pozrite sa a dajte mi vedieť.'],
+      ['Tavenie', 'Zlato je roztavené a odliate. Teraz z neho pripravím obrúčku a zrnká.'],
+      ['Zrnká', 'Robím zlaté zrnká a jedno po druhom ich ukladám okolo kameňa.'],
+      ['Skladanie a leštenie', 'Prsteň je pokope. Leštím ho a dávam do krabičky s rodným listom.'],
+      ['Na ceste k vám', 'Prsteň je odoslaný. Číslo zásielky: [číslo zásielky].']
+    ];
+    const n = st.length;
+    const status = (i) => i < s.stage ? 'hotové · [dátum]' : (i === s.stage ? (i === 1 ? 'čaká na vás' : 'práve teraz') : 'čaká');
+    const v = s.view;
+    return {
+      stages: st.map(([label], i) => {
+        const done = i < s.stage, cur = i === s.stage, sel = i === v;
+        return { label, status: status(i), mark: done ? '✓' : '', cur: cur ? 'step' : 'false',
+          bg: sel ? '#FBF5E8' : 'transparent', bd: sel ? '#8C2A1E' : 'transparent',
+          dotBg: done ? '#5E431A' : (cur ? '#8C2A1E' : '#F1E8D6'), dotBd: done ? '#5E431A' : (cur ? '#8C2A1E' : '#A8936F'),
+          pick: () => this.setState({ view: i }) };
+      }),
+      progressText: 'fáza ' + (s.stage + 1) + ' zo ' + n,
+      progressW: Math.round(((s.stage + 0.5) / n) * 100) + '%',
+      viewNum: nums[v], viewLabel: st[v][0], viewNote: v > s.stage ? 'Na túto fázu sa ešte len chystám.' : st[v][1],
+      viewStatus: status(v).toUpperCase(),
+      askApproval: s.stage === 1 && v === 1,
+      changing: s.changing, changeSent: s.changeSent,
+      approve: () => this.setState({ stage: 2, view: 2, changing: false, changeSent: false }),
+      wantChange: () => this.setState({ changing: true, changeSent: false }),
+      sendChange: () => this.setState({ changing: false, changeSent: true }),
+      demoNext: () => this.setState({ stage: Math.min(n - 1, s.stage + 1), view: Math.min(n - 1, s.stage + 1) }),
+      demoReset: () => this.setState({ stage: 1, view: 1, changing: false, changeSent: false })
+    };
+  }
+}
+
+mountDC(document.getElementById('app'), document.getElementById('tpl'), Component);
+</script>
+</body>
+</html>
