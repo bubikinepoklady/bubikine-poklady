@@ -249,9 +249,34 @@ function serveStatic(req, res, url) {
   fs.readFile(f, (err, data) => {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Nenájdené'); }
     const ext = path.extname(f).toLowerCase();
-    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400' });
+    const head = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400', 'Accept-Ranges': 'bytes' };
+    // Safari (iPhone, iPad) prehrá zvuk len keď server vie posielať časti súboru
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (m) {
+      let a = m[1] === '' ? data.length - Number(m[2]) : Number(m[1]);
+      let b = m[1] !== '' && m[2] !== '' ? Number(m[2]) : data.length - 1;
+      if (a < 0) a = 0; if (b >= data.length) b = data.length - 1;
+      if (a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + data.length }); return res.end(); }
+      res.writeHead(206, Object.assign(head, { 'Content-Range': 'bytes ' + a + '-' + b + '/' + data.length, 'Content-Length': b - a + 1 }));
+      return res.end(data.subarray(a, b + 1));
+    }
+    res.writeHead(200, Object.assign(head, { 'Content-Length': data.length }));
     res.end(data);
   });
+}
+
+// ---------- správa od Ježiška: stiahne sa pri štarte, ak chýba ----------
+const SPRAVA_URL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JoXPshLBcMJqLl4ZcEw2a2nuvi/9cfb43e7-1ba7-402f-affc-ce055c5bc14c.mp3';
+const SPRAVA_SUBOR = path.join(ROOT, 'audio', 'sprava-od-jeziska.mp3');
+async function stiahniSpravu() {
+  try {
+    if (fs.existsSync(SPRAVA_SUBOR) && fs.statSync(SPRAVA_SUBOR).size > 100000) return;
+    const r = await fetch(SPRAVA_URL);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    fs.mkdirSync(path.dirname(SPRAVA_SUBOR), { recursive: true });
+    fs.writeFileSync(SPRAVA_SUBOR, Buffer.from(await r.arrayBuffer()));
+    console.log('Správa od Ježiška stiahnutá.');
+  } catch (e) { console.error('Správu od Ježiška sa nepodarilo stiahnuť:', e.message); }
 }
 
 http.createServer(async (req, res) => {
@@ -273,5 +298,6 @@ http.createServer(async (req, res) => {
   }
 }).listen(PORT, '0.0.0.0', async () => {
   try { await seed(); } catch (e) { console.error('seed', e); }
+  stiahniSpravu();
   console.log('Bubikine Poklady beží na porte ' + PORT + (DB_URL ? ' (Replit Database)' : ' (súbor data/db.json)') + (HESLO ? '' : ' · POZOR: chýba DIELNA_HESLO'));
 });
