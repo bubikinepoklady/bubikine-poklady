@@ -1,19 +1,9 @@
-# Running this project on Replit
+# Bubikine Poklady na Replite
 
-This project is a static multi-page website. The `Start application` workflow
-serves the project root on port 5000 with Python's built-in HTTP server.
+Spúšťa sa `node server.js` na porte 5000 (bez ďalších balíčkov).
 
-To run it from a shell:
-
-```sh
-python3 -m http.server 5000 --bind 0.0.0.0
-```
-
-Open `/` for the landing page. Other pages are available at `/poklad.html`,
-`/napiste.html`, `/kosik.html`, and `/sledovanie.html`.
-
-No dependency installation, backend service, or secret is currently needed.
-The README notes that the cart and forms are examples and do not submit
-orders. Product images can be downloaded with `bash stiahni-fotky.sh` (already
-run for this Replit workspace). They are illustrative; replace them with real
-product photos before using the site to sell products.
+- Stránky: `/` obchod, `/kosik.html`, `/napiste.html`, `/dielna.html` (správa obchodu).
+- Údaje (poklady, fotky, objednávky, správy, nastavenia) sa ukladajú do Replit Database.
+- Heslo do Dielne je v Secrets ako `DIELNA_HESLO`.
+- Zmeny prichádzajú z GitHubu: `git pull --no-rebase --no-edit origin main`, potom Publish.
+- Replit Agent tu nemá nič meniť, aby sa verzie nerozišli.

@@ -1,15 +1,10 @@
 # Bubikine Poklady
 
-Stránky:
-- index.html: obchod a pristávacia stránka
-- poklad.html: detail šperku a rodný list
-- napiste.html: starý šperk a šperk na mieru
-- kosik.html: objednávka, doprava, platba
-- sledovanie.html: sledovanie šperku na mieru
+Malý obchod s ručne robenými pokladmi.
 
-Darček sa zobrazí len cez odkaz: https://bubikinepoklady.sk/?pre=alzbetka
-Hlasová správa: audio/sprava-od-jeziska.m4a
-Fotky sú v priečinku img (jpg).
-
-Fotky sú ilustračné. Pred predajom ich vymeň za fotky skutočných šperkov (rovnaké názvy súborov v priečinku img).
-Formuláre a košík sú zatiaľ ukážka, nič neodosielajú.
+- `index.html`: obchod, darček (cez odkaz `/?pre=alzbetka`), ako nakúpiť, môj príbeh
+- `kosik.html`: objednávka, platba prevodom, Packeta
+- `napiste.html`: správa na mieru
+- `dielna.html`: Dielňa, kde Alžbetka pridáva poklady a vybavuje objednávky
+- `server.js`: server, ukladá do Replit Database
+- `audio/sprava-od-jeziska.m4a`: hlasová správa (doplniť)
