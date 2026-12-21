@@ -57,21 +57,31 @@ const db = {
   }
 };
 
-// ---------- ukážkové výrobky (len raz, pri prvom spustení) ----------
+// ---------- ukážkové poklady (len raz; staré ukážky nahradí novými) ----------
+const POPIS_UKAZKA = 'Ukážka. Uprav cenu a text v Dielni, alebo ma zmaž.';
 async function seed() {
-  if (await db.get('nastavenie:seeded')) return;
+  if (await db.get('nastavenie:seeded2')) return;
+  // staré ukážky z prvej verzie zmaž, ak ich nikto neupravil
+  for (const p of await db.all('produkt:')) {
+    if (/^Ukážka\. Zmaž ma/.test(p.popis || '') && /^img\/0\d\.jpg$/.test(p.fotoUrl || '')) await db.del('produkt:' + p.id);
+  }
   const now = Date.now();
   const ukazky = [
-    { nazov: 'Náramok zo zlatých korálok s granátmi', cena: 29, kategoria: 'Náramky', popis: 'Ukážka. Zmaž ma v Dielni, keď pridáš prvý vlastný poklad.', fotoUrl: 'img/02.jpg' },
-    { nazov: 'Náramok z perál a korálok', cena: 24, kategoria: 'Náramky', popis: 'Ukážka. Zmaž ma v Dielni, keď pridáš prvý vlastný poklad.', fotoUrl: 'img/07.jpg' },
-    { nazov: 'Náušnice so zrnkami', cena: 19, kategoria: 'Náušnice', popis: 'Ukážka. Zmaž ma v Dielni, keď pridáš prvý vlastný poklad.', fotoUrl: 'img/05.jpg' }
+    { nazov: 'Náramok s hematitovým srdiečkom', cena: 24, kategoria: 'Náramky', fotoUrl: 'img/naramok-srdce.jpg', popis: 'Čierne korálky, jantárové a tyrkysové kamienky, srdiečko z hematitu. Vyrobený ručne v mojej dielničke.' },
+    { nazov: 'Perličkové prstene A a O', cena: 16, kategoria: 'Prstene', fotoUrl: 'img/perla-prstene.jpg', popis: 'Dva pružné prstene z riečnych perál, žltých korálok a zlatých zrniek. Písmenká si môžeš vybrať.' },
+    { nazov: 'Starožitný prsteň s rubínom', cena: 189, kategoria: 'Prstene', fotoUrl: 'img/prsten-rubin.jpg', popis: 'Zlatý prsteň so zdobeným rámikom a červeným kameňom.' },
+    { nazov: 'Prsteň s ružovým kameňom', cena: 219, kategoria: 'Prstene', fotoUrl: 'img/prsten-ruzovy.jpg', popis: 'Podlhovastý ružový kameň v prelamovanom zlatom rámiku.' },
+    { nazov: 'Prsteň so zeleným kameňom', cena: 169, kategoria: 'Prstene', fotoUrl: 'img/prsten-zeleny.jpg', popis: 'Zelený kameň obkolesený drobnými kamienkami, gravírovaná obrúčka.' },
+    { nazov: 'Dvojfarebný prsteň s kamienkami', cena: 149, kategoria: 'Prstene', fotoUrl: 'img/prsten-vlna.jpg', popis: 'Žlté a ružové zlato, rad čírych kamienkov.' }
   ];
   let i = 0;
   for (const u of ukazky) {
-    const id = (now + i++).toString(36);
-    await db.set('produkt:' + id, Object.assign({ id, stav: 'v_predaji', vytvorene: now - i * 1000 }, u));
+    const id = (now + i).toString(36);
+    i++;
+    await db.set('produkt:' + id, Object.assign({ id, stav: 'v_predaji', vytvorene: now - i * 1000 }, u, { popis: u.popis + ' ' + POPIS_UKAZKA }));
   }
   await db.set('nastavenie:seeded', true);
+  await db.set('nastavenie:seeded2', true);
 }
 
 // ---------- pomocné ----------
