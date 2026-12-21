@@ -247,6 +247,8 @@ function serveStatic(req, res, url) {
   if (!ok || p.includes('..')) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Nenájdené'); }
   const f = path.join(ROOT, p);
   fs.readFile(f, (err, data) => {
+    // poistka: ak sa správa od Ježiška ešte nestiahla, prehrá sa priamo zo zálohy
+    if (err && p === '/audio/sprava-od-jeziska.mp3') { stiahniSpravu(); res.writeHead(302, { Location: SPRAVA_URL, 'Cache-Control': 'no-cache' }); return res.end(); }
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Nenájdené'); }
     const ext = path.extname(f).toLowerCase();
     const head = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400', 'Accept-Ranges': 'bytes' };

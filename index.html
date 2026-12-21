@@ -219,6 +219,7 @@
   ];
   var tourI = 0, hole, card, block;
   function place() {
+    if (!hole || !card) return;
     var s = STEPS[tourI], el = s.el && document.querySelector(s.el);
     var vw = innerWidth, vh = innerHeight, cw = Math.min(360, vw - 28);
     if (!el) {
