@@ -66,8 +66,9 @@ details p{margin:0 0 16px;color:var(--soft)}
 @media (max-width:640px){.site-head .wrap{flex-wrap:wrap;gap:4px 14px;padding-top:6px;padding-bottom:4px}.nav{order:3;flex-basis:100%}.dialog .in{padding:0 22px 26px}}
 
 /* prehliadka pre Alžbetku */
-.tour-hole{position:fixed;z-index:60;border-radius:8px;border:2px solid #D9B86A;pointer-events:none}
-.tour-block{position:fixed;inset:0;z-index:59;background:rgba(30,22,16,.68)}
+.tour-hole{position:fixed;z-index:60;border-radius:8px;border:2px solid #D9B86A;pointer-events:none;box-sizing:border-box}
+.tour-block{position:fixed;left:0;top:0;width:100%;height:100%;z-index:59}
+.tour-block i{position:fixed;display:block;background:rgba(30,22,16,.68)}
 .tour-card{position:fixed;z-index:61;width:min(360px,calc(100vw - 28px));background:#FBF7EF;color:var(--ink);border-radius:8px;padding:20px 22px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:top .35s ease,left .35s ease}
 .tour-card h3{font-size:24px;margin:0 0 6px}
 .tour-card p{margin:0 0 14px;color:var(--soft);font-size:16px;line-height:1.5}

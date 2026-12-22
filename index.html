@@ -238,19 +238,29 @@
     { el: null, t: 'To je všetko', p: 'Pozri sa okolo, klikaj, skúšaj. Nič nepokazíš. Prehliadku si môžeš pustiť znova v časti darček.' }
   ];
   var tourI = 0, hole, card, block;
+  // stmavenie zo štyroch pásov okolo zvýrazneného miesta (funguje aj v starom Safari)
+  function pasy(L, T, W, H, cele) {
+    if (!block) return;
+    var p = block.children, vw = innerWidth, vh = innerHeight;
+    if (cele) { p[0].style.cssText = 'left:0;top:0;width:100%;height:100%'; for (var i = 1; i < 4; i++) p[i].style.cssText = 'display:none'; return; }
+    p[0].style.cssText = 'left:0;top:0;width:100%;height:' + Math.max(0, T) + 'px';
+    p[1].style.cssText = 'left:0;top:' + (T + H) + 'px;width:100%;height:' + Math.max(0, vh - T - H) + 'px';
+    p[2].style.cssText = 'left:0;top:' + T + 'px;width:' + Math.max(0, L) + 'px;height:' + H + 'px';
+    p[3].style.cssText = 'left:' + (L + W) + 'px;top:' + T + 'px;width:' + Math.max(0, vw - L - W) + 'px;height:' + H + 'px';
+  }
   function place() {
     if (!hole || !card) return;
     var s = STEPS[tourI], el = s.el && document.querySelector(s.el);
     var vw = innerWidth, vh = innerHeight, cw = Math.min(360, vw - 28);
     if (!el) {
-      hole.style.cssText = 'display:none'; block.style.clipPath = 'none';
+      hole.style.cssText = 'display:none'; pasy(0, 0, 0, 0, true);
       card.style.left = (vw - cw) / 2 + 'px'; card.style.top = Math.max(20, vh / 2 - card.offsetHeight / 2) + 'px'; return;
     }
     var r = el.getBoundingClientRect(), pad = 8;
     var top = Math.max(r.top - pad, 8), bot = Math.min(r.bottom + pad, vh - 8);
     var L = Math.max(r.left - pad, 6), W = Math.min(r.right + pad, vw - 6) - L, H = Math.max(bot - top, 0);
     hole.style.cssText = 'top:' + top + 'px;left:' + L + 'px;width:' + W + 'px;height:' + H + 'px';
-    block.style.clipPath = "path(evenodd, 'M0 0H" + vw + "V" + vh + "H0Z M" + L + " " + top + "h" + W + "v" + H + "h" + (-W) + "Z')";
+    pasy(L, top, W, H, false);
     var ch = card.offsetHeight, y;
     if (vh - bot > ch + 16) y = bot + 12; else if (top > ch + 16) y = top - ch - 12; else y = vh - ch - 14;
     var x = Math.min(Math.max(r.left + r.width / 2 - cw / 2, 14), vw - cw - 14);
@@ -268,24 +278,32 @@
       var r = el.getBoundingClientRect();
       var big = r.height > innerHeight * 0.55;
       var y = big ? r.top - 100 : r.top + r.height / 2 - innerHeight / 2;
-      scrollTo({ top: Math.max(0, scrollY + y), behavior: 'smooth' });
+      try { scrollTo({ top: Math.max(0, scrollY + y), behavior: 'smooth' }); } catch (e) { scrollTo(0, Math.max(0, scrollY + y)); }
     }
     place(); setTimeout(place, 450); setTimeout(place, 900);
     var b = card.querySelector('[data-t="dalej"]'); if (b) b.focus({ preventScroll: true });
   }
   function endTour() {
     try { localStorage.setItem('bp_prehliadka', '1'); } catch (e) {}
-    [hole, card, block].forEach(function (n) { n && n.remove(); }); hole = card = block = null;
+    [hole, card, block].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); }); hole = card = block = null;
     removeEventListener('scroll', place); removeEventListener('resize', place);
     document.removeEventListener('keydown', tourKey);
   }
   function tourKey(e) { if (e.key === 'Escape') endTour(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
   function step(d) { var n = tourI + d; if (n >= STEPS.length) return endTour(); if (n < 0) return; tourI = n; show(); }
   function startTour() {
-    if (hole) return;
+    try { spustiPrehliadku(); } catch (e) {
+      try { endTour(); } catch (x) {}
+      var d = document.getElementById('darcek'); if (d) d.scrollIntoView();
+    }
+  }
+  function spustiPrehliadku() {
+    if (hole && document.body.contains(hole)) return;
+    hole = card = block = null;
     document.getElementById('darcek').hidden = false;
     tourI = 0;
     block = document.createElement('div'); block.className = 'tour-block';
+    block.innerHTML = '<i></i><i></i><i></i><i></i>';
     hole = document.createElement('div'); hole.className = 'tour-hole';
     card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
     document.body.append(block, hole, card);
