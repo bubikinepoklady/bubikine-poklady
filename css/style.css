@@ -76,3 +76,10 @@ details p{margin:0 0 16px;color:var(--soft)}
 .tour-card .dots i{width:7px;height:7px;border-radius:50%;background:#D8CBB2}
 .tour-card .dots i.on{background:var(--red)}
 .tour-card .skip{background:none;border:0;color:var(--soft);font:14px var(--sans);text-decoration:underline;cursor:pointer;padding:6px}
+
+/* priebeh správy od Ježiška */
+.wv{flex:1;min-width:0;position:relative;cursor:pointer}
+.wv>svg{opacity:.32}
+.wv-on{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path .25s linear}
+.wv-on svg{opacity:1}
+.cas{flex:none;font:600 13px/1 var(--sans);color:#E9DCC0;font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
