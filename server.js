@@ -287,7 +287,12 @@ async function stiahniSpravu() {
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   try {
-    if (/^\/(od-jeziska|pre)\/?$/.test(url.pathname)) { res.writeHead(302, { Location: '/?pre=alzbetka' }); return res.end(); }
+    // !!! NEMENIŤ: vytlačená kartička má QR kód https://bubikinepoklady.sk/od-jeziska
+    // a vedie na https://bubikinepoklady.sk/?pre=alzbetka. Obe adresy musia fungovať navždy.
+    // Poistka: povolí aj veľké písmená, lomku na konci, index.html a podobné zápisy.
+    if (/^\/(od-?jeziska|od-?ježiška|jezisko|ježiško|pre|darcek|darček)(\/|\/index\.html|\.html)?$/i.test(decodeURIComponent(url.pathname))) {
+      res.writeHead(302, { Location: '/?pre=alzbetka', 'Cache-Control': 'no-store' }); return res.end();
+    }
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const fm = /^\/foto\/([\w-]+)$/.exec(url.pathname);
     if (fm) {
